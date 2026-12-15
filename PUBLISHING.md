@@ -1,15 +1,25 @@
 # Publishing Cheat-Sheet · The Bronston Blogs
 
-How to publish a new post using GitHub + Netlify. Total time: ~2 minutes.
+How to publish a new post using GitHub Pages. Total time: ~2 minutes.
+
+The blog at https://blog.bronston.ca is hosted on GitHub Pages, served
+directly from this repo (`rhaizelkone/bronston-blogs`). Netlify is not
+used for this site. If a Netlify site is still linked to this repo, it
+only creates redundant deploys and usage emails, so disconnect or delete
+that Netlify site. Do not upgrade Netlify for this blog.
 
 ## One-time setup (already done? skip this)
 
 1. Create a repo on github.com (e.g. `bronston-blogs`)
 2. Upload the CONTENTS of this site folder (index.html + the
    bronston / reading-room / css / js folders)
-3. In Netlify: Add new site → Import an existing project → GitHub →
-   pick the repo → leave build settings empty → Deploy
-4. Netlify now auto-publishes every time the repo changes
+3. In the repo: Settings → Pages → Build and deployment →
+   Deploy from a branch → `main` / `/ (root)`
+4. Under Custom domain, enter `blog.bronston.ca` (this creates the
+   `CNAME` file in the repo), and point the DNS CNAME record for
+   `blog` at `rhaizelkone.github.io`
+5. Turn on Enforce HTTPS once GitHub offers it
+6. GitHub Pages now auto-publishes every time the repo changes
 
 ## Publishing a new post
 
@@ -33,8 +43,10 @@ How to publish a new post using GitHub + Netlify. Total time: ~2 minutes.
 - Commit changes
 
 ### Step 3 — There is no step 3
-Netlify sees the commit and redeploys automatically. Check the
-Deploys tab on Netlify if you want to watch it go live (~30 seconds).
+GitHub Pages sees the commit, builds the site with Jekyll, and
+redeploys automatically. It is usually live within a minute. If a
+change does not appear, check the repo's Actions tab for the
+"pages build and deployment" run, and hard-refresh the page.
 
 ## Poll numbers
 Each poll stores its starting counts in `data-votes="12,8,5"` —
@@ -44,8 +56,9 @@ real per-visitor votes animate on top of these.
 ## Fixing mistakes
 - GitHub keeps every version: open the file → History → view any old
   version and restore from it
-- Netlify keeps every deploy: Deploys tab → click an older deploy →
-  "Publish deploy" to roll the whole site back instantly
+- To roll the whole site back, revert the bad commit on GitHub
+  (open the commit → Revert) and commit the revert; GitHub Pages
+  redeploys the reverted version automatically
 
 ## Golden rules
 - Never rename or move the `css/` and `js/` folders — every page
@@ -74,8 +87,8 @@ top of each page (Jekyll needs them). The templates already contain
 everything, so the posting routine is unchanged.
 
 NOTE: nothing renders if you open the HTML files directly on your
-computer anymore — the includes are assembled by GitHub when you push.
-Preview by committing; it's live in a minute anyway.
+computer anymore — the includes are assembled by GitHub Pages when
+you push. Preview by committing; it's live in a minute anyway.
 
 ## Setting up the email lists (one-time)
 
@@ -120,8 +133,7 @@ comments automatically.
 Two feeds live at the site root: `feed-reading.xml` (Reading Room)
 and `feed-bronston.xml` (Bronston Buzz).
 
-- ONE-TIME: replace every `https://YOUR-SITE-URL` in both files with
-  your real site URL (find-and-replace in the GitHub editor)
+- Feed URLs use the real site URL, `https://blog.bronston.ca`
 - PER POST: when publishing, copy an existing `<item>` block in the
   wing's feed, paste it at the TOP of the items, and update the
   title, link, guid, date, and description
