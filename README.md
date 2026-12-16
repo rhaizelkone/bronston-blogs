@@ -29,10 +29,11 @@ Each wing has its own header, footer, and socials:
 - Reading corner footer → your Goodreads, Instagram, TikTok
 - Bronston footer → Instagram @bronston.ca and the Bronston Facebook page
 
-## Launch (free, ~10 min)
+## Hosting
 
-Drag the whole folder onto https://app.netlify.com/drop (or use
-Vercel / Cloudflare Pages / GitHub Pages). Done.
+Live at https://blog.bronston.ca, hosted on GitHub Pages directly
+from this repo. Every commit to `main` rebuilds and republishes the
+site automatically. See `PUBLISHING.md` for the full routine.
 
 ## Adding posts
 
