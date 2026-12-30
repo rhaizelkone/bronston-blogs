@@ -427,7 +427,7 @@
   box-shadow:0 6px 0 var(--lavender);padding:30px 22px 24px;
   margin:30px auto 10px;max-width:620px;text-align:center;
 }
-.ig-widget-wrap .instagram-media{margin:0 auto !important;min-width:0 !important;width:100% !important;}
+.ig-widget-wrap .instagram-media{margin:0 auto !important;min-width:0 !important;max-width:540px !important;width:100% !important;}
 .ig-widget-wrap .btn{margin-top:18px;}
 @media(max-width:600px){
   .ig-widget-wrap{padding:22px 12px 20px;}
